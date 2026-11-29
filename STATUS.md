@@ -1,8 +1,9 @@
 # STATUS — news-image-20261129
 
 **DIBANGUN + LULUS UJI LOKAL — repo publik + About SELESAI, bundle dibuat,
-kit check dijalankan (hasil di bawah). SIAP SUBMIT — menunggu agen utama.
-TIDAK ADA submit dari run ini.**
+kit check 13 PASS / 1 FAIL. BELUM SIAP SUBMIT: thinking_priced GAGAL
+(0 usage rows — agen utama WAJIB re-bundle --muse-usage + re-check, lihat
+bawah) sebelum submit. TIDAK ADA submit dari run ini.**
 
 Bounty: Sum up 29 November's world news in one image — $100 USDC / 50 tempat
 (1st $20, 2nd $12, 3rd $6, 4th–10th $2, 11th–50th $1.20). Gratis, tanpa fee
@@ -19,8 +20,9 @@ dari cerita yang sudah terverifikasi saat itu; jangan submit edisi ini sebagai
 entri final bila rebuild sehari-penuh sudah tersedia.
 
 - Repo publik: https://github.com/rismzz/news-image-20261129 (PUBLIC, About:
-  homepage https://make.fun/bounty/news-image-20261129, topic makefun).
-  Commit: _diisi setelah push_.
+  homepage https://make.fun/bounty/news-image-20261129, topic makefun —
+  terverifikasi via API). Commit: `c83c630c811e780f147eb644eaaec66f08c21e23`
+  (branch main, local = remote, terverifikasi via `git ls-remote`).
 - `main.py` — memverifikasi entry.png (magic PNG, IHDR len 13, 1024x1024,
   <= 1 MiB) lalu menyalinnya dengan cek sha256 ke `$MAKEFUN_OUTPUT_DIR/entry.png`
   (default `/output`). Stdlib saja, tanpa network. Ditulis dalam 2 pesan
@@ -58,10 +60,31 @@ entri final bila rebuild sehari-penuh sudah tersedia.
   density 30–50 cerita TIDAK BISA dipenuhi tanpa mengarang atau memasukkan
   peristiwa 28 Nov — keduanya dilarang. Rebuild sehari-penuh WAJIB.
 
-## Kit check (kit fresh, bundle v1)
+## Kit check (kit fresh, bundle v1, 2026-11-29T00:49Z, commit c83c630)
 
-_hasil diisi setelah bundle + check_
+**13 passed, 1 failed, 5 skipped, 5 checked at submission.**
+PASS: competition_open, snapshot, license_osi, entrypoint, transcripts_present,
+transcripts_recorded, thinking_wellformed, thinking_in_window, thinking_turns,
+thinking_revised (render_frontpage.py dari 6 pesan, main.py dari 2),
+**thinking_reproduces 85.8%** (231/269 baris authored, 0 copied, 0 pasted),
+**transcripts_run_record** (scheduled prompt, system prompt uploaded,
+instruction files collected), thinking_own_work.
+FAIL: **thinking_priced** — 0 usage rows (sesi Muse app tidak merekam usage
+di file sesi; SELECT muse.db di run ini mengembalikan 0 baris karena usage
+turn ini baru ditulis saat turn berakhir). **AGEN UTAMA WAJIB re-bundle
+dengan --muse-usage** (SELECT `agent.agent_message_token_usage` untuk
+agent_id `96ef3d9d-866b-4305-a3b7-323f1a537003`, lalu bundle lagi + re-check)
+sebelum submit — pola yang sama seperti edisi 28 Nov (main agent re-bundle
+→ 14/14).
 
 ## Bundle transkrip
 
-_lokasi + sha256 diisi setelah bundle_
+- Bundle: `news-image-20261129-v1.tar.gz` (7,979,966 bytes, sha256
+  `363aedc44944040061fe0899a0317f421418bc9efed5b532f31e10556dd33a6b`)
+  — bundle dengan kit FRESH (unduh ulang `https://make.fun/c/news-image-20261129/kit`),
+  `--parent-session ~/agents/agent-87f320fc-109d-41c5-8048-8f6d8ca0df7e/sessions/87f320fc-109d-41c5-8048-8f6d8ca0df7e.jsonl`,
+  `--system-prompt ~/workspace/system/system_prompt.md`, TANPA `--no-family`,
+  `--prompt-file ~/workspace/makefun/prompt-bounty-watch.txt`,
+  `--prompt-origin scheduled --prompt-via "cron schedule makefun-bounty-watch (07:22 WIB daily bounty watch)"`,
+  `--mcp none`, `--provider meta --model muse-spark-1.3 --effort default
+  --harness muse-app`. 1 sesi muse-app ikut ter-bundle (sesi worker ini).
