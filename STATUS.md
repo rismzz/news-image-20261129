@@ -21,8 +21,9 @@ entri final bila rebuild sehari-penuh sudah tersedia.
 
 - Repo publik: https://github.com/rismzz/news-image-20261129 (PUBLIC, About:
   homepage https://make.fun/bounty/news-image-20261129, topic makefun —
-  terverifikasi via API). Commit: `c83c630c811e780f147eb644eaaec66f08c21e23`
-  (branch main, local = remote, terverifikasi via `git ls-remote`).
+  terverifikasi via API). Commit: `bb35a0ead2ede348218dc7680b43f3e1af8b46da`
+  (branch main, local = remote, terverifikasi via `git ls-remote`; hanya STATUS.md
+  berubah sejak commit c83c630 yang di-check — semua file kode byte-identik).
 - `main.py` — memverifikasi entry.png (magic PNG, IHDR len 13, 1024x1024,
   <= 1 MiB) lalu menyalinnya dengan cek sha256 ke `$MAKEFUN_OUTPUT_DIR/entry.png`
   (default `/output`). Stdlib saja, tanpa network. Ditulis dalam 2 pesan
